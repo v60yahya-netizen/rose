@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>وردة أحبك بـ 143 لغة</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #09020d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        canvas {
+            display: block;
+        }
+        #hint {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            pointer-events: none;
+        }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com",
+                "three/addons/": "https://unpkg.com"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="hint">استخدم الماوس للتدوير والتقريب (Zoom)</div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x09020d, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 12, 26);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.minDistance = 2;
+        controls.maxDistance = 50;
+
+        const lovePhrases = [
+            "أحبك", "I love you", "Je t'aime", "Te amo", "Ich liebe dich", "Ti amo",
+            "愛してる", "사랑해", "Я тебя люблю", "我爱你", "Seni seviyorum", "Σ'αγαπώ",
+            "Eu te amo", "Ik hou van jou", "Jag älskar dig", "Kocham Cię", "Szeretlek",
+            "Nakupenda", "Anh yêu em", "ฉันรักคุณ", "Mahal kita", "Saya cinta kamu",
+            "Te iubesc", "Miluji tě", "Volim te", "Ég elska þig", "Is breá liom tú",
+            "T'estimo", "Maite zaitut", "Ami tomake bhalobashi", "Main tumse pyar karta hoon",
+            "Ngiyakuthanda", "Ke a go rata", "Men seni sevaman", "Мен сени сүйөм",
+            "Mi amas vin", "Ljubim te", "Mən səni sevirəm", "Aloha wau ia ʻoe"
+        ];
+
+        function createTextTexture(isStem = false) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 2048;
+            canvas.height = 2048;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            if (isStem) {
+                grad.addColorStop(0, '#072418');
+                grad.addColorStop(1, '#125e3e');
+            } else {
+                grad.addColorStop(0, '#38041d');
+                grad.addColorStop(0.5, '#7a0c3e');
+                grad.addColorStop(1, '#c91865');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = 'bold 34px Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+
+            let y = 30;
+            let index = 0;
+            while (y < canvas.height) {
+                let x = (y % 60 === 0) ? 10 : -50;
+                while (x < canvas.width) {
+                    const text = lovePhrases[index % lovePhrases.length];
+                    ctx.fillStyle = isStem 
+                        ? `rgba(130, 255, 190, ${0.6 + Math.random() * 0.4})`
+                        : `rgba(255, ${180 + Math.random() * 75}, ${210 + Math.random() * 45}, ${0.7 + Math.random() * 0.3})`;
+                    
+                    ctx.fillText(text, x, y);
+                    x += ctx.measureText(text).width + 28;
+                    index++;
+                }
+                y += 42;
+            }
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            return texture;
+        }
+
+        const petalTexture = createTextTexture(false);
+        const stemTexture = createTextTexture(true);
+
+        const petalMaterial = new THREE.MeshStandardMaterial({
+            map: petalTexture,
+            emissive: 0x4a0422,
+            emissiveMap: petalTexture,
+            emissiveIntensity: 0.6,
+            roughness: 0.4,
+            metalness: 0.1,
+            side: THREE.DoubleSide
+        });
+
+        const stemMaterial = new THREE.MeshStandardMaterial({
+            map: stemTexture,
+            emissive: 0x052e1c,
+            emissiveMap: stemTexture,
+            emissiveIntensity: 0.7,
+            roughness: 0.5,
+            side: THREE.DoubleSide
+        });
+
+        const roseGroup = new THREE.Group();
+        scene.add(roseGroup);
+
+        function createPetalGeometry(width, height, curveAmount) {
+            const geom = new THREE.PlaneGeometry(width, height, 24, 24);
+            const pos = geom.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+                let x = pos.getX(i);
+                let y = pos.getY(i) + height / 2;
+                
+                const yNorm = y / height;
+                const widthFactor = Math.sin(yNorm * Math.PI * 0.85) + 0.2;
+                x *= widthFactor;
+
+                const cup = Math.pow(x / (width * 0.6), 2) * curveAmount * yNorm;
+                const bendOut = Math.pow(yNorm, 2.2) * curveAmount * 0.8;
+                const z = cup - bendOut;
+
+                pos.setXYZ(i, x, y, z);
+            }
+            geom.computeVertexNormals();
+            return geom;
+        }
+
+        const totalPetals = 48;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+        for (let i = 0; i < totalPetals; i++) {
+            const progress = i / totalPetals;
+            const angle = i * goldenAngle;
+
+            const width = 1.5 + progress * 3.8;
+            const height = 2.2 + progress * 3.2;
+            const curve = 0.6 + progress * 1.4;
+
+            const petalGeom = createPetalGeometry(width, height, curve);
+            const petal = new THREE.Mesh(petalGeom, petalMaterial);
+
+            const tilt = 0.15 + progress * 1.15;
+            petal.rotation.order = 'YXZ';
+            petal.rotation.y = angle;
+            petal.rotation.x = tilt;
+
+            const radius = 0.1 + progress * 1.1;
+            petal.position.x = Math.sin(angle) * radius;
+            petal.position.z = Math.cos(angle) * radius;
+            petal.position.y = 2.0 - progress * 0.6;
+
+            roseGroup.add(petal);
+        }
+
+        const stemCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 2, 0),
+            new THREE.Vector3(0.2, -2, 0.1),
+            new THREE.Vector3(-0.3, -6, -0.2),
+            new THREE.Vector3(0.1, -11, 0)
+        ]);
+        const stemGeom = new THREE.TubeGeometry(stemCurve, 32, 0.22, 16, false);
+        const stemMesh = new THREE.Mesh(stemGeom, stemMaterial);
+        roseGroup.add(stemMesh);
+
+        function createLeaf(yPos, rotY, scale) {
+            const leafGeom = createPetalGeometry(2.2 * scale, 3.8 * scale, 0.8);
+            const leaf = new THREE.Mesh(leafGeom, stemMaterial);
+            leaf.position.set(0, yPos, 0);
+            leaf.rotation.order = 'YXZ';
+            leaf.rotation.y = rotY;
+            leaf.rotation.x = 1.1;
+            roseGroup.add(leaf);
+        }
+        createLeaf(-2.5, 0.5, 1.0);
+        createLeaf(-5.0, 3.6, 1.15);
+
+        const starsCount = 2500;
+        const starsGeom = new THREE.BufferGeometry();
+        const starPositions = new Float32Array(starsCount * 3);
+        const starColors = new Float32Array(starsCount * 3);
+
+        for (let i = 0; i < starsCount; i++) {
+            starPositions[i * 3] = (Math.random() - 0.5) * 90;
+            starPositions[i * 3 + 1] = (Math.random() - 0.5) * 90;
+            starPositions[i * 3 + 2] = (Math.random() - 0.5) * 90;
+
+            const isPink = Math.random() > 0.5;
+            starColors[i * 3] = isPink ? 1.0 : 0.6;
+            starColors[i * 3 + 1] = isPink ? 0.5 : 1.0;
+            starColors[i * 3 + 2] = 0.85;
+        }
+        starsGeom.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        starsGeom.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+        const starsMat = new THREE.PointsMaterial({
+            size: 0.18,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.85
+        });
+        const starField = new THREE.Points(starsGeom, starsMat);
+        scene.add(starField);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xff4d94, 3, 30);
+        pointLight.position.set(0, 6, 4);
+        scene.add(pointLight);
+
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            roseGroup.rotation.y = elapsedTime * 0.25;
+            roseGroup.position.y = Math.sin(elapsedTime * 1.2) * 0.3;
+            starField.rotation.y = -elapsedTime * 0.03;
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
