@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Dodi ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  font-family: Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 25% 15%, #fff8f5, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #dda0b6, transparent 65%),
+    #f3d1dc;
+}
+
+.card {
+  width: min(96vw, 470px, 76dvh);
+  text-align: center;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.openButton {
+  position: absolute;
+  left: 15%;
+  top: 63%;
+  width: 70%;
+  height: 26%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.openButton:focus-visible {
+  outline: 2px solid #a51b48;
+}
+
+.flap {
+  transform-origin: 240px 353px;
+  transition: transform 1s cubic-bezier(.3,.7,.2,1);
+}
+
+.open .flap {
+  transform: scaleY(-1);
+}
+
+.seal {
+  transform-origin: 240px 432px;
+  transition: opacity .35s, transform .6s;
+}
+
+.open .seal {
+  opacity: 0;
+  transform: scale(.5);
+}
+
+.arrangement {
+  opacity: 0;
+  transform: translateY(125px);
+  transition:
+    transform 1.5s cubic-bezier(.2,.75,.25,1) .3s,
+    opacity .6s .3s;
+}
+
+.open .arrangement {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bloom {
+  transform: scale(.08);
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+.open .bloom {
+  animation: blossom 1.3s cubic-bezier(.2,.75,.3,1) forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes blossom {
+  0% { transform: scale(.08) rotate(-16deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.open .stem {
+  animation: growStem 1.2s ease forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes growStem {
+  to { stroke-dashoffset: 0; }
+}
+
+.words {
+  opacity: 0;
+  transition: opacity 1s, transform 1s;
+  transform: translateY(8px);
+}
+
+.open .words {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.6s;
+}
+
+.signature {
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.open .signature {
+  opacity: 1;
+  transition-delay: 2.8s;
+}
+
+.hint {
+  color: #994561;
+  font-size: 15px;
+}
+
+.open .hint { opacity: 0; }
+
+.replay {
+  display: none;
+  margin: 8px auto 0;
+  border: 1px solid #bd7990;
+  border-radius: 30px;
+  background: #fff6;
+  color: #83213f;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+.open + .replay { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="scene" id="scene">
+
+    <svg viewBox="0 0 480 555"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <!-- إضاءة الورود -->
+        <radialGradient id="roseOuter" cx=".32" cy=".22" r=".85">
+          <stop offset="0" stop-color="#ff8d9c"/>
+          <stop offset=".28" stop-color="#ed3656"/>
+          <stop offset=".65" stop-color="#bc0734"/>
+          <stop offset="1" stop-color="#65071e"/>
+        </radialGradient>
+
+        <linearGradient id="rosePetal" x1="0" y1="0" x2=".8" y2="1">
+          <stop offset="0" stop-color="#ff8495"/>
+          <stop offset=".2" stop-color="#e82b4d"/>
+          <stop offset=".65" stop-color="#a6002c"/>
+          <stop offset="1" stop-color="#61051b"/>
+        </linearGradient>
+
+        <linearGradient id="roseInner" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff667e"/>
+          <stop offset=".35" stop-color="#dd1940"/>
+          <stop offset="1" stop-color="#73051f"/>
+        </linearGradient>
+
+        <linearGradient id="leafColor" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#92af65"/>
+          <stop offset=".4" stop-color="#427b42"/>
+          <stop offset="1" stop-color="#153e2d"/>
+        </linearGradient>
+
+        <linearGradient id="stemColor">
+          <stop offset="0" stop-color="#244c29"/>
+          <stop offset=".5" stop-color="#6d9951"/>
+          <stop offset="1" stop-color="#31532e"/>
+        </linearGradient>
+
+        <!-- خامة الورق -->
+        <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".42" stop-color="#faf8f5"/>
+          <stop offset="1" stop-color="#ded6d2"/>
+        </linearGradient>
+
+        <linearGradient id="foldPaper" x1="0" y1="0" x2=".7" y2="1">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset=".65" stop-color="#f6f2ee"/>
+          <stop offset="1" stop-color="#e9e1db"/>
+        </linearGradient>
+
+        <radialGradient id="wax" cx=".3" cy=".2" r=".85">
+          <stop offset="0" stop-color="#ff7997"/>
+          <stop offset=".38" stop-color="#cf224d"/>
+          <stop offset=".8" stop-color="#940d34"/>
+          <stop offset="1" stop-color="#6e0c28"/>
+        </radialGradient>
+
+        <linearGradient id="wrapColor" x1="0" y1="0" x2="1" y2=".8">
+          <stop offset="0" stop-color="#fff0e9"/>
+          <stop offset=".5" stop-color="#e8c4bf"/>
+          <stop offset="1" stop-color="#aa7779"/>
+        </linearGradient>
+
+        <filter id="shadow" x="-35%" y="-40%" width="180%" height="200%">
+          <feDropShadow dx="0" dy="10" stdDeviation="9"
+                        flood-color="#703c4b" flood-opacity=".3"/>
+        </filter>
+
+        <filter id="flowerShadow" x="-35%" y="-35%" width="170%" height="170%">
+          <feDropShadow dx="2" dy="4" stdDeviation="3"
+                        flood-color="#350816" flood-opacity=".4"/>
+        </filter>
+
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".82"
+                        numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+
+        <!-- ورقة ورد طبيعية -->
+        <g id="leaf">
+          <path d="M0 0
+            Q-11 -4 -17 -12 L-15 -13
+            Q-24 -19 -24 -27 L-21 -26
+            Q-27 -35 -25 -42
+            Q-13 -41 -5 -34 L-6 -31
+            Q4 -27 7 -19 L4 -18
+            Q8 -7 0 0Z"
+            fill="url(#leafColor)" stroke="#315632" stroke-width=".7"/>
+          <path d="M0 0 Q-8 -22 -25 -42"
+            fill="none" stroke="#a0b676" stroke-width="1.1"/>
+          <g fill="none" stroke="#91a969" stroke-width=".6" opacity=".8">
+            <path d="M-5 -12 L-17 -17 M-8 -19 L2 -24"/>
+            <path d="M-12 -25 L-23 -29 M-17 -32 L-9 -34"/>
+          </g>
+        </g>
+
+        <!-- وردة بطبقات بتلات متداخلة -->
+        <g id="rose">
+          <path d="M-28 1 Q-23 26 0 35 Q25 25 30 0
+                   Q10 17 -28 1Z"
+                fill="url(#leafColor)"/>
+
+          <g id="outerPetals"></g>
+          <g id="middlePetals"></g>
+
+          <path d="M-15 1 Q-13 -16 1 -17
+            Q15 -16 17 -3 Q18 9 4 14
+            Q-10 13 -15 1Z"
+            fill="url(#roseInner)"/>
+
+          <path d="M-11 1 Q-12 -10 1 -12
+            Q10 -12 11 -3 Q6 -9 -1 -5
+            Q-8 0 -3 8 Q-9 7 -11 1Z"
+            fill="url(#rosePetal)"/>
+
+          <path d="M-4 4 Q-8 -3 -1 -7
+            Q7 -10 8 -2 Q8 5 0 7
+            Q5 2 2 -2 Q-2 -4 -4 4Z"
+            fill="#8b082a" stroke="#ff536e" stroke-width="1"/>
+
+          <path d="M-2 0 Q1 -5 4 -2 Q6 1 1 3"
+            fill="none" stroke="#ff8194" stroke-width="1.3"/>
+        </g>
+      </defs>
+
+      <!-- الرسالة الإنجليزية -->
+      <g class="words">
+        <text x="240" y="48" text-anchor="middle"
+          fill="#8e2444" font-family="Georgia, serif"
+          font-style="italic" font-size="34">
+          I love you, Dodi
+        </text>
+        <path d="M232 65 C224 55 215 66 240 78
+                 C265 66 256 55 248 65 Q244 59 240 65Z"
+              fill="url(#wax)"/>
+      </g>
+
+      <!-- خلفية الظرف -->
+      <g filter="url(#shadow)">
+        <rect x="72" y="353" width="336" height="143" rx="7"
+              fill="url(#paper)" stroke="#d6c9c5"/>
+        <path d="M73 354 L240 451 L407 354"
+              fill="#e5dad4"/>
+      </g>
+
+      <!-- غطاء الظرف -->
+      <g class="flap">
+        <path d="M73 353 L407 353
+                 Q408 357 400 361
+                 L249 434 Q240 440 231 434
+                 L80 361 Q72 357 73 353Z"
+              fill="url(#foldPaper)" stroke="#ded3cd"/>
+        <path d="M80 359 L235 434 Q240 437 246 434 L400 359"
+              fill="none" stroke="#c6b8b1" stroke-opacity=".5"/>
+      </g>
+
+      <!-- البتلات المتطايرة -->
+      <g id="flyingPetals"></g>
+
+      <!-- الباقة -->
+      <g class="arrangement" id="bouquet">
+
+        <!-- ورق التغليف الخلفي -->
+        <path d="M137 254 Q185 272 240 293
+          Q303 271 343 253 L278 410
+          Q240 429 202 410Z"
+          fill="url(#wrapColor)" stroke="#c69694"/>
+
+        <g id="stems"></g>
+        <g id="roses"></g>
+
+        <!-- طيّات التغليف -->
+        <path d="M149 285 Q187 318 242 337
+          Q294 320 332 285 L276 410
+          Q240 422 204 410Z"
+          fill="url(#wrapColor)" stroke="#d2a5a1"/>
+
+        <path d="M149 285 L249 374 L204 410Z"
+          fill="#efd1ca"/>
+        <path d="M332 285 L231 376 L276 410Z"
+          fill="#dbb2ab"/>
+
+        <path d="M204 386 Q240 395 276 386"
+          fill="none" stroke="#a82046" stroke-width="8"/>
+        <path d="M205 384 Q240 393 275 384"
+          fill="none" stroke="#ec6687" stroke-width="2"/>
+
+        <!-- فيونكة ساتان -->
+        <path d="M240 394
+          C219 368 199 379 211 395
+          Q220 406 240 394
+          C260 368 282 379 269 395
+          Q259 406 240 394Z"
+          fill="url(#wax)" stroke="#921238"/>
+
+        <path d="M237 394 L218 421 L232 417 L242 398
+                 M244 394 L263 421 L249 417 L238 398"
+          fill="url(#rosePetal)"/>
+        <ellipse cx="240" cy="394" rx="7" ry="6" fill="url(#wax)"/>
+      </g>
+
+      <!-- جيب الظرف الأمامي -->
+      <g>
+        <path d="M72 356 L229 439
+          Q240 445 251 439 L408 356
+          L408 489 Q408 496 400 496
+          H80 Q72 496 72 489Z"
+          fill="url(#paper)" stroke="#ddd1cb"/>
+
+        <path d="M73 491 L215 424 L240 445 L265 424 L407 491
+                 Q406 496 400 496 H80 Q73 496 73 491Z"
+          fill="url(#foldPaper)"/>
+
+        <path d="M74 490 L215 424 M406 490 L265 424"
+          fill="none" stroke="#cfc1bb" stroke-width="1"/>
+
+        <rect x="75" y="449" width="330" height="43"
+          rx="4" filter="url(#grain)" opacity=".035"/>
+      </g>
+
+      <!-- ختم القلب -->
+      <g class="seal" filter="url(#flowerShadow)">
+        <path d="M240 401
+          Q251 400 259 405 Q271 408 272 421
+          Q278 433 269 446 Q262 459 248 461
+          Q234 465 222 457 Q208 453 208 440
+          Q201 427 209 417 Q213 405 225 405
+          Q232 400 240 401Z"
+          fill="url(#wax)" stroke="#a51b43" stroke-width="1.5"/>
+        <circle cx="240" cy="432" r="24"
+          fill="none" stroke="#ff97ae" stroke-opacity=".55"/>
+        <path d="M240 443
+          C234 437 221 429 227 421
+          C232 414 239 419 240 424
+          C244 416 251 415 255 422
+          C260 430 246 440 240 443Z"
+          fill="#e95b79" stroke="#ff9ab0" stroke-width="1.1"/>
+      </g>
+
+      <!-- الرسالة العربية -->
+      <g class="words">
+        <text x="240" y="526" text-anchor="middle"
+          font-family="Tahoma, Arial" font-size="25"
+          font-weight="bold" fill="#92203f">
+          أحبك دودي ❤️
+        </text>
+      </g>
+
+      <text class="signature" x="240" y="550"
+        text-anchor="middle" font-family="Tahoma, Arial"
+        font-size="16" fill="#8b425a">
+        من فهودك
+      </text>
+    </svg>
+
+    <button class="openButton" id="openButton"
+      aria-label="افتح الظرف"></button>
+  </div>
+
+  <div class="hint" id="hint">اضغط على القلب 💌</div>
+  <button class="replay" id="replay">إعادة العرض ↻</button>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const scene = document.getElementById("scene");
+
+function make(tag, attrs = {}) {
+  const el = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  return el;
+}
+
+function petalRing(id, count, shape, fill, scale, offset) {
+  const parent = document.getElementById(id);
+
+  for (let i = 0; i < count; i++) {
+    const angle = offset + i * 360 / count;
+    const g = make("g", {
+      transform: `rotate(${angle}) scale(${scale * (0.94 + Math.random() * .12)})`
+    });
+
+    g.appendChild(make("path", {
+      d: shape,
+      fill: `url(#${fill})`,
+      stroke: "#850d2c",
+      "stroke-width": ".7"
+    }));
+
+    g.appendChild(make("path", {
+      d: "M-21 -18 Q-7 -32 11 -27",
+      fill: "none",
+      stroke: "#ff9aaa",
+      "stroke-width": "1.1",
+      opacity: ".68",
+      "stroke-linecap": "round"
+    }));
+
+    parent.appendChild(g);
+  }
+}
+
+petalRing("outerPetals", 8,
+  "M-23 -10 Q-32 -24 -17 -29 Q-2 -36 15 -27 Q30 -21 22 -7 Q15 8 0 12 Q-17 7 -23 -10Z",
+  "roseOuter", 1, 10
+);
+
+petalRing("middlePetals", 6,
+  "M-21 -6 Q-26 -22 -10 -28 Q6 -32 19 -20 Q27 -9 13 4 Q-3 15 -21 -6Z",
+  "rosePetal", .72, 34
+);
+
+petalRing("middlePetals", 4,
+  "M-21 -6 Q-26 -22 -10 -28 Q6 -32 19 -20 Q27 -9 13 4 Q-3 15 -21 -6Z",
+  "roseInner", .49, 12
+);
+
+// توزيع الورد من الخلف إلى الأمام
+const flowers = [
+  [237, 125, .98, -8],
+  [190, 145, .95, -24],
+  [287, 144, .98, 21],
+  [150, 177, .89, -25],
+  [326, 177, .91, 26],
+  [212, 184, 1.04, -12],
+  [267, 181, 1.02, 16],
+  [173, 223, .92, -20],
+  [307, 224, .91, 23],
+  [237, 230, 1.13, -6],
+  [201, 262, .84, -22],
+  [277, 263, .86, 18]
+];
+
+const stems = document.getElementById("stems");
+const roses = document.getElementById("roses");
+
+flowers.forEach(([x, y, s, angle], i) => {
+  const delay = .55 + i * .12;
+
+  const stem = make("path", {
+    d: `M${231 + i * 1.6} 398 Q${x} 318 ${x} ${y + 12}`,
+    stroke: "url(#stemColor)",
+    "stroke-width": 4,
+    "stroke-linecap": "round",
+    fill: "none",
+    pathLength: 1,
+    class: "stem"
+  });
+  stem.style.setProperty("--delay", `${delay}s`);
+  stems.appendChild(stem);
+
+  const leafY = y + (365 - y) * .48;
+  const side = i % 2 ? -1 : 1;
+  const leaf = make("use", {
+    href: "#leaf",
+    transform: `translate(${x} ${leafY}) rotate(${side * 65}) scale(.83)`
+  });
+  stems.appendChild(leaf);
+
+  const head = make("g", {
+    transform: `translate(${x} ${y}) rotate(${angle}) scale(${s})`
+  });
+
+  const bloom = make("g", { class: "bloom" });
+  bloom.style.setProperty("--delay", `${delay + .3}s`);
+
+  bloom.appendChild(make("use", {
+    href: "#rose",
+    filter: "url(#flowerShadow)"
+  }));
+
+  head.appendChild(bloom);
+  roses.appendChild(head);
+});
+
+// بتلات وردية تتطاير من خلف الظرف
+let animations = [];
+
+function scatter() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const layer = document.getElementById("flyingPetals");
+  const colors = ["#f58bae", "#ffb3cf", "#e76499", "#ffd2df", "#da467d"];
+
+  for (let i = 0; i < 75; i++) {
+    const g = make("g", {
+      transform: `translate(${120 + Math.random() * 240} ${344 + Math.random() * 20})`
+    });
+
+    const p = make("path", {
+      d: "M0 0 C-10 -2 -12 -12 -4 -17 Q3 -20 8 -13 Q12 -6 0 0Z",
+      fill: colors[i % colors.length],
+      stroke: "#c64c79",
+      "stroke-opacity": ".25",
+      "stroke-width": ".6"
+    });
+
+    g.appendChild(p);
+    layer.appendChild(g);
+
+    const dx = (Math.random() - .5) * 370;
+    const dy = -65 - Math.random() * 220;
+    const spin = (Math.random() - .5) * 850;
+
+    const anim = p.animate([
+      { transform: "translate(0,0) rotate(0deg) scale(.3)", opacity: 0 },
+      { transform: `translate(${dx * .3}px,${dy * .7}px) rotate(${spin * .3}deg)`, opacity: 1, offset: .35 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${spin}deg)`, opacity: 1, offset: .65 },
+      { transform: `translate(${dx * 1.2}px,${dy + 120}px) rotate(${spin * 1.5}deg) scale(.5)`, opacity: 0 }
+    ], {
+      duration: 2100 + Math.random() * 1800,
+      delay: Math.random() * 750,
+      easing: "ease-out",
+      fill: "both"
+    });
+
+    animations.push(anim);
+    anim.onfinish = () => g.remove();
+  }
+}
+
+document.getElementById("openButton").onclick = () => {
+  if (scene.classList.contains("open")) return;
+  scene.classList.add("open");
+  document.getElementById("hint").style.display = "none";
+  scatter();
+};
+
+document.getElementById("replay").onclick = () => {
+  scene.classList.remove("open");
+  animations.forEach(a => a.cancel());
+  animations = [];
+  document.getElementById("flyingPetals").replaceChildren();
+  document.getElementById("hint").style.display = "";
+};
+</script>
+</body>
+</html>
